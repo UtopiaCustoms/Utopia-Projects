@@ -1,0 +1,168 @@
+{
+  "cairo": {
+    "y": 480,
+    "label": "Cairo"
+  },
+  "lagos": {
+    "y": 2100,
+    "label": "Lagos"
+  },
+  "nairobi": {
+    "y": 3600,
+    "label": "Nairobi"
+  },
+  "cape_town": {
+    "y": 6800,
+    "label": "Cape Town"
+  },
+  "joburg": {
+    "y": 7400,
+    "label": "Johannesburg / Randburg"
+  },
+  "_cityPositions": {
+    "cairo": {
+      "x": 992.6,
+      "y": 480,
+      "mapY": 487.5,
+      "label": "Cairo"
+    },
+    "lagos": {
+      "x": 607.7,
+      "y": 2100,
+      "mapY": 2059.3,
+      "label": "Lagos"
+    },
+    "nairobi": {
+      "x": 960.3,
+      "y": 3600,
+      "mapY": 3647.7,
+      "label": "Nairobi"
+    },
+    "cape_town": {
+      "x": 519.5,
+      "y": 6800,
+      "mapY": 6821.7,
+      "label": "Cape Town"
+    },
+    "joburg": {
+      "x": 945,
+      "y": 7400,
+      "geoX": 988.7,
+      "geoY": 6445.2,
+      "label": "Johannesburg / Randburg"
+    }
+  },
+  "_figures": {
+    "figure-cairo": {
+      "x": 1230,
+      "y": 420,
+      "label": "Cairo / Egypt figure"
+    },
+    "figure-lagos": {
+      "x": 155,
+      "y": 1945,
+      "label": "Lagos / Nigeria figure"
+    },
+    "figure-nairobi": {
+      "x": 1205,
+      "y": 3330,
+      "label": "Nairobi / Kenya figure"
+    },
+    "figure-windhoek": {
+      "x": 150,
+      "y": 5055,
+      "label": "Windhoek / Namibia figure"
+    },
+    "figure-harare": {
+      "x": 1145,
+      "y": 5355,
+      "label": "Harare / Zimbabwe figure"
+    },
+    "figure-gaborone": {
+      "x": 1195,
+      "y": 5860,
+      "label": "Gaborone / Botswana figure"
+    },
+    "figure-maputo": {
+      "x": 1118,
+      "y": 6325,
+      "label": "Maputo / Mozambique figure"
+    },
+    "figure-johannesburg": {
+      "x": 892,
+      "y": 7005,
+      "label": "Johannesburg / South Africa figure"
+    }
+  },
+  "_sections": {
+    "hero": {
+      "yStart": 0,
+      "yEnd": 1200,
+      "focus": "cairo"
+    },
+    "about": {
+      "yStart": 1200,
+      "yEnd": 2500,
+      "focus": "lagos"
+    },
+    "services": {
+      "yStart": 2500,
+      "yEnd": 4200,
+      "focus": "nairobi"
+    },
+    "process": {
+      "yStart": 4200,
+      "yEnd": 5600,
+      "focus": "southern-neighbour-transition"
+    },
+    "gallery": {
+      "yStart": 5600,
+      "yEnd": 6900,
+      "focus": "cape_town-and-southern-neighbours"
+    },
+    "contact": {
+      "yStart": 6900,
+      "yEnd": 8000,
+      "focus": "joburg"
+    }
+  },
+  "_layers": {
+    "background-wash": {
+      "class": "layer-background-wash",
+      "scrollSpeed": 0.12
+    },
+    "continent-base-shape": {
+      "class": "layer-continent-base-shape",
+      "scrollSpeed": 0.22
+    },
+    "country-borders": {
+      "class": "layer-country-borders",
+      "scrollSpeed": 0.3
+    },
+    "cultural-motifs-patterns": {
+      "class": "layer-cultural-motifs-patterns",
+      "scrollSpeed": 0.38
+    },
+    "journey-route": {
+      "class": "layer-journey-route",
+      "scrollSpeed": 0.44
+    },
+    "silhouette-figures": {
+      "class": "layer-silhouette-figures",
+      "scrollSpeed": 0.48
+    },
+    "landmarks-city-dots": {
+      "class": "layer-landmarks-city-dots",
+      "scrollSpeed": 0.56
+    },
+    "type-labels": {
+      "class": "layer-type-labels",
+      "scrollSpeed": 0.64
+    }
+  },
+  "_productionNotes": {
+    "proportions": "Africa is no longer vertically stretched. Country and regional panels use uniform scale transforms to preserve geography.",
+    "joburg": "Joburg has a geographic dot plus a larger destination lockup at y=7400 to make Contact the endpoint of the journey.",
+    "cape_town": "Cape Town is slightly narrative-positioned to honor the requested top-to-bottom sequence before Joburg arrival."
+  }
+}
