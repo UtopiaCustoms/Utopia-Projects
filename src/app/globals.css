@@ -252,6 +252,74 @@
   }
 }
 
+/* ------------------------------------------------------------------ */
+/* Hero artwork — generative graphic-design motif (SVG + CSS)          */
+/* Loops return to origin so reduced-motion freezes a coherent frame.  */
+/* ------------------------------------------------------------------ */
+@layer utilities {
+  .anim-draw {
+    stroke-dashoffset: var(--len, 1400);
+    stroke-dasharray: var(--len, 1400);
+    animation: atlas-draw 3.4s var(--atlas-ease-out) forwards;
+  }
+
+  .anim-float {
+    animation: atlas-float 7.5s ease-in-out infinite;
+  }
+
+  .anim-float-slow {
+    animation: atlas-float 11s ease-in-out infinite;
+  }
+
+  .anim-spin {
+    transform-box: fill-box;
+    transform-origin: center;
+    animation: atlas-spin 46s linear infinite;
+  }
+
+  .anim-spin-rev {
+    transform-box: fill-box;
+    transform-origin: center;
+    animation: atlas-spin 64s linear infinite reverse;
+  }
+
+  .anim-pulse {
+    animation: atlas-pulse 6.5s ease-in-out infinite;
+  }
+}
+
+@keyframes atlas-draw {
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+
+@keyframes atlas-float {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-14px);
+  }
+}
+
+@keyframes atlas-spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@keyframes atlas-pulse {
+  0%,
+  100% {
+    opacity: 0.28;
+  }
+  50% {
+    opacity: 0.6;
+  }
+}
+
 @media (prefers-reduced-motion: reduce) {
   html {
     scroll-behavior: auto;

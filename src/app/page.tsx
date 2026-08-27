@@ -3,12 +3,12 @@ import Image from "next/image";
 import Link from "next/link";
 
 import { SiteHeader } from "@/components/layout/site-header";
+import { HeroArtwork } from "@/components/motion/hero-artwork";
 import {
   HeroItem,
   HeroMaskLine,
   HeroSequence,
   MotionItem,
-  ParallaxMedia,
   Reveal,
   StaggerGroup,
 } from "@/components/motion/reveal";
@@ -24,26 +24,10 @@ export const metadata: Metadata = {
 };
 
 const services = [
-  {
-    title: "Design & Artwork",
-    description:
-      "Brand identity, artwork clean-ups, marketing design and print-ready mockups — prepared for confident production.",
-  },
-  {
-    title: "Custom Apparel",
-    description:
-      "Single pieces and bulk branded garments with clean applications, durable finishes and close attention to detail.",
-  },
-  {
-    title: "Print Solutions",
-    description:
-      "Vibrant DTF transfers, merchandise, labels and business print produced with trusted partners and reliable finishing.",
-  },
-  {
-    title: "Brand Mockups",
-    description:
-      "Realistic apparel, product, signage and vehicle previews so you can approve ideas before committing to production.",
-  },
+  { title: "Design & Artwork", tag: "Identity · Artwork · Print-ready files" },
+  { title: "Custom Apparel", tag: "Branded garments · Any quantity" },
+  { title: "Print Solutions", tag: "DTF · Merch · Signage · Print" },
+  { title: "Brand Mockups", tag: "See it before you print it" },
 ] as const;
 
 const proofPoints = [
@@ -102,13 +86,10 @@ const benefits = [
 ] as const;
 
 const process = [
-  ["Discover", "We learn what your brand needs, who it serves and what success should look like."],
-  [
-    "Design",
-    "We shape a clear creative direction and prepare every detail for confident production.",
-  ],
-  ["Produce", "We manage materials, printing and finishing with close attention to quality."],
-  ["Deliver", "You receive polished, production-ready assets built to make a lasting impression."],
+  ["Discover", "Understand the brief"],
+  ["Design", "Shape the direction"],
+  ["Produce", "Make it, properly"],
+  ["Deliver", "Ready to impress"],
 ] as const;
 
 export default function Home() {
@@ -128,19 +109,14 @@ export default function Home() {
         {/* Cinematic hero                                                */}
         {/* ------------------------------------------------------------- */}
         <section className="relative isolate flex min-h-svh flex-col justify-end overflow-hidden bg-inverse text-inverse-foreground">
-          <ParallaxMedia className="absolute inset-0 -z-20" distance={80}>
-            <Image
-              src="/home/brand-environment.webp"
-              alt=""
-              fill
-              priority
-              sizes="100vw"
-              className="scale-110 object-cover opacity-55"
-            />
-          </ParallaxMedia>
+          <HeroArtwork />
           <div
             aria-hidden="true"
-            className="absolute inset-0 -z-10 bg-gradient-to-t from-inverse via-inverse/75 to-inverse/35"
+            className="pointer-events-none absolute inset-0 bg-gradient-to-t from-inverse via-inverse/55 to-transparent"
+          />
+          <div
+            aria-hidden="true"
+            className="pointer-events-none absolute inset-0 bg-gradient-to-r from-inverse/90 via-inverse/30 to-transparent"
           />
 
           <HeroSequence className="mx-auto w-full max-w-7xl px-6 pb-20 pt-32 md:px-10 md:pb-28 lg:pb-32">
@@ -222,35 +198,27 @@ export default function Home() {
         {/* Services — editorial modules                                  */}
         {/* ------------------------------------------------------------- */}
         <section id="services" className="scroll-mt-24 bg-background py-24 md:py-32">
-          <div className="mx-auto grid max-w-7xl gap-12 px-6 md:px-10 lg:grid-cols-[0.8fr_1.2fr] lg:gap-20">
-            <div className="lg:sticky lg:top-28 lg:self-start">
-              <Reveal>
-                <p className="type-caption mb-6 text-accent">What we do</p>
-                <h2 className="type-h1">One studio for the way your brand shows up.</h2>
-                <p className="type-body-large mt-6 max-w-md text-muted">
-                  Connected creative and production services, so every piece of your brand feels
-                  deliberate and consistent.
-                </p>
-              </Reveal>
-            </div>
+          <div className="mx-auto max-w-7xl px-6 md:px-10">
+            <Reveal>
+              <p className="type-caption mb-5 text-accent">What we do</p>
+              <h2 className="type-h1 max-w-2xl">Four ways we make your brand look sharp.</h2>
+            </Reveal>
 
-            <StaggerGroup className="border-t border-border">
+            <StaggerGroup className="mt-12 border-t border-border lg:mt-16">
               {services.map((service, index) => (
                 <MotionItem
                   key={service.title}
                   variants={revealVariants}
-                  className="group grid grid-cols-[auto_1fr] gap-x-6 gap-y-3 border-b border-border py-8 md:gap-x-10 md:py-10"
+                  className="group flex flex-wrap items-center gap-x-6 gap-y-1 border-b border-border py-7 md:py-9"
                 >
-                  <span className="font-display text-lg text-accent">
+                  <span className="font-display text-base text-accent">
                     {String(index + 1).padStart(2, "0")}
                   </span>
-                  <div>
-                    <div className="flex items-baseline justify-between gap-4">
-                      <h3 className="type-h3">{service.title}</h3>
-                      <ArrowIcon className="size-5 shrink-0 -translate-x-2 text-muted opacity-0 transition duration-[var(--atlas-duration-standard)] ease-[var(--atlas-ease-premium)] group-hover:translate-x-0 group-hover:opacity-100" />
-                    </div>
-                    <p className="type-body mt-3 max-w-xl text-muted">{service.description}</p>
-                  </div>
+                  <h3 className="type-h2 transition-transform duration-[var(--atlas-duration-standard)] ease-[var(--atlas-ease-premium)] group-hover:translate-x-2">
+                    {service.title}
+                  </h3>
+                  <span className="type-caption ml-auto text-muted">{service.tag}</span>
+                  <ArrowIcon className="size-5 shrink-0 -translate-x-2 text-accent opacity-0 transition duration-[var(--atlas-duration-standard)] ease-[var(--atlas-ease-premium)] group-hover:translate-x-0 group-hover:opacity-100" />
                 </MotionItem>
               ))}
             </StaggerGroup>
@@ -265,17 +233,10 @@ export default function Home() {
           className="scroll-mt-24 bg-inverse py-24 text-inverse-foreground md:py-32"
         >
           <div className="mx-auto max-w-7xl px-6 md:px-10">
-            <div className="grid items-end gap-8 lg:grid-cols-[1fr_0.6fr]">
-              <Reveal>
-                <p className="type-caption mb-6 text-accent">Selected work</p>
-                <h2 className="type-h1 max-w-3xl">Brands are built in the details.</h2>
-              </Reveal>
-              <Reveal>
-                <p className="type-body-large max-w-md text-inverse-foreground/65 lg:justify-self-end">
-                  A closer look at projects across branding, apparel, signage and print.
-                </p>
-              </Reveal>
-            </div>
+            <Reveal>
+              <p className="type-caption mb-5 text-accent">Selected work</p>
+              <h2 className="type-h1 max-w-3xl">A look at the details.</h2>
+            </Reveal>
 
             <div className="mt-14 grid gap-6 md:mt-16 md:grid-cols-12">
               {projects.map((project, index) => (
@@ -305,11 +266,9 @@ export default function Home() {
                         className="absolute inset-0 bg-gradient-to-t from-inverse/70 via-transparent to-transparent"
                       />
                     </div>
-                    <figcaption className="absolute inset-x-0 bottom-0 flex items-end justify-between gap-4 p-6 md:p-8">
-                      <div>
-                        <p className="type-caption text-accent">{project.category}</p>
-                        <p className="type-h4 mt-2 text-inverse-foreground">{project.title}</p>
-                      </div>
+                    <figcaption className="absolute inset-x-0 bottom-0 flex items-center gap-3 p-6 md:p-8">
+                      <span className="h-px w-6 bg-accent" aria-hidden="true" />
+                      <p className="type-caption text-inverse-foreground/90">{project.category}</p>
                     </figcaption>
                   </figure>
                 </Reveal>
@@ -365,16 +324,14 @@ export default function Home() {
               <h2 className="type-h1 max-w-2xl">A clear path from idea to impact.</h2>
             </Reveal>
             <StaggerGroup className="mt-14 grid gap-x-8 gap-y-12 sm:grid-cols-2 lg:mt-16 lg:grid-cols-4">
-              {process.map(([title, description], index) => (
-                <MotionItem key={title} variants={revealVariants}>
-                  <div className="mb-6 flex items-center gap-4">
-                    <span className="font-display text-lg text-accent">
-                      {String(index + 1).padStart(2, "0")}
-                    </span>
-                    <span className="h-px flex-1 bg-border" aria-hidden="true" />
-                  </div>
-                  <h3 className="type-h4">{title}</h3>
-                  <p className="type-body mt-3 text-muted">{description}</p>
+              {process.map(([title, phrase], index) => (
+                <MotionItem key={title} variants={revealVariants} className="group">
+                  <span className="block font-display text-6xl text-accent/30 transition-colors duration-[var(--atlas-duration-standard)] group-hover:text-accent">
+                    {String(index + 1).padStart(2, "0")}
+                  </span>
+                  <div className="mt-5 h-px w-full bg-border" aria-hidden="true" />
+                  <h3 className="type-h3 mt-5">{title}</h3>
+                  <p className="type-small mt-2 text-muted">{phrase}</p>
                 </MotionItem>
               ))}
             </StaggerGroup>
