@@ -7,7 +7,7 @@ import { buttonVariants } from "@/components/ui/button";
 import { primaryNavigation, siteConfig } from "@/config/site";
 import { cn } from "@/lib/cn";
 
-export function MobileNavigation() {
+export function MobileNavigation({ scrolled = true }: { scrolled?: boolean }) {
   const [isOpen, setIsOpen] = useState(false);
   const buttonRef = useRef<HTMLButtonElement>(null);
   const menuRef = useRef<HTMLDivElement>(null);
@@ -31,9 +31,14 @@ export function MobileNavigation() {
     document.addEventListener("keydown", handleKeyDown);
     document.addEventListener("pointerdown", handlePointerDown);
 
+    // Lock body scroll while the menu is open.
+    const previousOverflow = document.body.style.overflow;
+    document.body.style.overflow = "hidden";
+
     return () => {
       document.removeEventListener("keydown", handleKeyDown);
       document.removeEventListener("pointerdown", handlePointerDown);
+      document.body.style.overflow = previousOverflow;
     };
   }, [isOpen]);
 
@@ -45,9 +50,14 @@ export function MobileNavigation() {
         aria-expanded={isOpen}
         aria-controls="mobile-navigation"
         onClick={() => setIsOpen((current) => !current)}
-        className="flex min-h-11 items-center gap-2 rounded-md border border-border bg-surface px-4 py-2 font-semibold shadow-low"
+        className={cn(
+          "flex min-h-11 items-center gap-2 rounded-md border px-4 py-2 font-medium transition-colors duration-[var(--atlas-duration-standard)]",
+          isOpen || scrolled
+            ? "border-border bg-surface text-foreground shadow-low"
+            : "border-inverse-foreground/25 bg-transparent text-inverse-foreground",
+        )}
       >
-        <span>Menu</span>
+        <span className="type-small">Menu</span>
         <span aria-hidden="true" className="text-lg leading-none">
           {isOpen ? "×" : "+"}
         </span>
@@ -64,17 +74,27 @@ export function MobileNavigation() {
               key={item.href}
               href={item.href}
               onClick={() => setIsOpen(false)}
-              className="type-body block rounded-md px-4 py-3 font-semibold text-foreground hover:bg-surface-subtle"
+              className="type-body block rounded-md px-4 py-3 font-medium text-foreground transition-colors hover:bg-surface-subtle"
             >
               {item.label}
             </Link>
           ))}
           <Link
-            href={`${siteConfig.whatsappHref}?text=Hi%20Utopia%20Customs%2C%20I%27d%20like%20a%20quote.`}
+            href="#quote"
             onClick={() => setIsOpen(false)}
-            className={cn(buttonVariants({ variant: "primary", size: "md" }), "mt-2 w-full")}
+            className={cn(
+              buttonVariants({ variant: "primary", size: "md" }),
+              "mt-2 w-full bg-accent text-accent-foreground hover:bg-accent/90",
+            )}
           >
-            WhatsApp Us
+            Start Your Quote
+          </Link>
+          <Link
+            href={`${siteConfig.whatsappHref}?text=Hi%20Utopia%20Customs%2C%20I%27d%20like%20to%20discuss%20a%20project.`}
+            onClick={() => setIsOpen(false)}
+            className="type-small mt-3 block px-4 text-center text-muted hover:text-foreground"
+          >
+            Or message us on WhatsApp
           </Link>
         </nav>
       ) : null}

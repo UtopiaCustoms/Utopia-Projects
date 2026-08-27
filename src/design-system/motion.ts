@@ -30,3 +30,35 @@ export const staggerContainerVariants: Variants = {
     },
   },
 };
+
+/* Cinematic ease used across the redesign's hero + masked reveals. */
+export const cinematicEase = [0.16, 1, 0.3, 1] as const;
+
+/* A masked reveal: content rises from beneath a clipped edge. */
+export const maskRevealVariants: Variants = {
+  hidden: { y: "115%" },
+  visible: {
+    y: "0%",
+    transition: { duration: 0.9, ease: cinematicEase },
+  },
+};
+
+/* Hero load sequence: nav → headline lines → copy → actions → media. */
+export const heroSequenceVariants: Variants = {
+  hidden: {},
+  visible: {
+    transition: {
+      delayChildren: 0.15,
+      staggerChildren: 0.12,
+    },
+  },
+};
+
+export const heroItemVariants: Variants = {
+  hidden: { opacity: 0, y: 24 },
+  visible: {
+    opacity: 1,
+    y: 0,
+    transition: { duration: 0.85, ease: cinematicEase },
+  },
+};
