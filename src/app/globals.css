@@ -320,6 +320,13 @@
   }
 }
 
+/* Portfolio marquee — track holds two copies, so -50% loops seamlessly. */
+@keyframes atlas-marquee {
+  to {
+    transform: translateX(-50%);
+  }
+}
+
 @media (prefers-reduced-motion: reduce) {
   html {
     scroll-behavior: auto;

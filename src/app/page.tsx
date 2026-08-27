@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
 
+import { ServicesShowcase } from "@/components/home/services-showcase";
 import { SiteHeader } from "@/components/layout/site-header";
 import { HeroArtwork } from "@/components/motion/hero-artwork";
 import {
@@ -22,13 +23,6 @@ export const metadata: Metadata = {
   description:
     "Johannesburg custom apparel, print-ready design and business branding for brands, businesses and individuals.",
 };
-
-const services = [
-  { title: "Design & Artwork", tag: "Identity · Artwork · Print-ready files" },
-  { title: "Custom Apparel", tag: "Branded garments · Any quantity" },
-  { title: "Print Solutions", tag: "DTF · Merch · Signage · Print" },
-  { title: "Brand Mockups", tag: "See it before you print it" },
-] as const;
 
 const proofPoints = [
   ["End-to-end", "Design, print and apparel under one roof"],
@@ -203,25 +197,7 @@ export default function Home() {
               <p className="type-caption mb-5 text-accent">What we do</p>
               <h2 className="type-h1 max-w-2xl">Four ways we make your brand look sharp.</h2>
             </Reveal>
-
-            <StaggerGroup className="mt-12 border-t border-border lg:mt-16">
-              {services.map((service, index) => (
-                <MotionItem
-                  key={service.title}
-                  variants={revealVariants}
-                  className="group flex flex-wrap items-center gap-x-6 gap-y-1 border-b border-border py-7 md:py-9"
-                >
-                  <span className="font-display text-base text-accent">
-                    {String(index + 1).padStart(2, "0")}
-                  </span>
-                  <h3 className="type-h2 transition-transform duration-[var(--atlas-duration-standard)] ease-[var(--atlas-ease-premium)] group-hover:translate-x-2">
-                    {service.title}
-                  </h3>
-                  <span className="type-caption ml-auto text-muted">{service.tag}</span>
-                  <ArrowIcon className="size-5 shrink-0 -translate-x-2 text-accent opacity-0 transition duration-[var(--atlas-duration-standard)] ease-[var(--atlas-ease-premium)] group-hover:translate-x-0 group-hover:opacity-100" />
-                </MotionItem>
-              ))}
-            </StaggerGroup>
+            <ServicesShowcase />
           </div>
         </section>
 
@@ -230,50 +206,52 @@ export default function Home() {
         {/* ------------------------------------------------------------- */}
         <section
           id="work"
-          className="scroll-mt-24 bg-inverse py-24 text-inverse-foreground md:py-32"
+          className="scroll-mt-24 overflow-hidden bg-inverse py-24 text-inverse-foreground md:py-32"
         >
           <div className="mx-auto max-w-7xl px-6 md:px-10">
-            <Reveal>
-              <p className="type-caption mb-5 text-accent">Selected work</p>
-              <h2 className="type-h1 max-w-3xl">A look at the details.</h2>
+            <Reveal className="flex flex-wrap items-end justify-between gap-4">
+              <div>
+                <p className="type-caption mb-5 text-accent">Selected work</p>
+                <h2 className="type-h1 max-w-3xl">A look at the details.</h2>
+              </div>
+              <p className="type-small text-inverse-foreground/40">Hover to pause</p>
             </Reveal>
+          </div>
 
-            <div className="mt-14 grid gap-6 md:mt-16 md:grid-cols-12">
-              {projects.map((project, index) => (
-                <Reveal
-                  key={project.title}
-                  className={cn(
-                    "group",
-                    index % 4 === 0 || index % 4 === 3 ? "md:col-span-7" : "md:col-span-5",
-                  )}
+          {/* Full-bleed portfolio marquee (scrollable when motion is reduced) */}
+          <div className="group relative mt-14 overflow-hidden motion-reduce:overflow-x-auto md:mt-16">
+            <div
+              aria-hidden="true"
+              className="pointer-events-none absolute inset-y-0 left-0 z-10 w-16 bg-gradient-to-r from-inverse to-transparent md:w-32"
+            />
+            <div
+              aria-hidden="true"
+              className="pointer-events-none absolute inset-y-0 right-0 z-10 w-16 bg-gradient-to-l from-inverse to-transparent md:w-32"
+            />
+            <ul className="flex w-max gap-6 pl-6 md:pl-10 motion-safe:[animation:atlas-marquee_50s_linear_infinite] motion-safe:group-hover:[animation-play-state:paused]">
+              {[...projects, ...projects].map((project, index) => (
+                <li
+                  key={`${project.title}-${index}`}
+                  className="group/card relative aspect-[4/3] w-[78vw] shrink-0 overflow-hidden rounded-lg bg-secondary sm:w-[46vw] lg:w-[33vw]"
                 >
-                  <figure className="relative overflow-hidden rounded-lg bg-secondary">
-                    <div
-                      className={cn(
-                        "relative w-full",
-                        index % 4 === 0 || index % 4 === 3 ? "aspect-[16/10]" : "aspect-[4/5]",
-                      )}
-                    >
-                      <Image
-                        src={project.image}
-                        alt={project.alt}
-                        fill
-                        sizes="(max-width: 767px) 100vw, 55vw"
-                        className="object-cover transition duration-[var(--atlas-duration-cinematic)] ease-[var(--atlas-ease-premium)] motion-safe:group-hover:scale-[1.04] motion-reduce:transform-none"
-                      />
-                      <div
-                        aria-hidden="true"
-                        className="absolute inset-0 bg-gradient-to-t from-inverse/70 via-transparent to-transparent"
-                      />
-                    </div>
-                    <figcaption className="absolute inset-x-0 bottom-0 flex items-center gap-3 p-6 md:p-8">
-                      <span className="h-px w-6 bg-accent" aria-hidden="true" />
-                      <p className="type-caption text-inverse-foreground/90">{project.category}</p>
-                    </figcaption>
-                  </figure>
-                </Reveal>
+                  <Image
+                    src={project.image}
+                    alt={index < projects.length ? project.alt : ""}
+                    fill
+                    sizes="(max-width: 639px) 78vw, (max-width: 1023px) 46vw, 33vw"
+                    className="object-cover transition duration-[var(--atlas-duration-cinematic)] ease-[var(--atlas-ease-premium)] motion-safe:group-hover/card:scale-[1.05] motion-reduce:transform-none"
+                  />
+                  <div
+                    aria-hidden="true"
+                    className="absolute inset-0 bg-gradient-to-t from-inverse/70 via-transparent to-transparent"
+                  />
+                  <div className="absolute inset-x-0 bottom-0 flex items-center gap-3 p-6 md:p-8">
+                    <span className="h-px w-6 bg-accent" aria-hidden="true" />
+                    <p className="type-caption text-inverse-foreground/90">{project.category}</p>
+                  </div>
+                </li>
               ))}
-            </div>
+            </ul>
           </div>
         </section>
 
@@ -323,18 +301,28 @@ export default function Home() {
               <p className="type-caption mb-6 text-accent">How it works</p>
               <h2 className="type-h1 max-w-2xl">A clear path from idea to impact.</h2>
             </Reveal>
-            <StaggerGroup className="mt-14 grid gap-x-8 gap-y-12 sm:grid-cols-2 lg:mt-16 lg:grid-cols-4">
-              {process.map(([title, phrase], index) => (
-                <MotionItem key={title} variants={revealVariants} className="group">
-                  <span className="block font-display text-6xl text-accent/30 transition-colors duration-[var(--atlas-duration-standard)] group-hover:text-accent">
-                    {String(index + 1).padStart(2, "0")}
-                  </span>
-                  <div className="mt-5 h-px w-full bg-border" aria-hidden="true" />
-                  <h3 className="type-h3 mt-5">{title}</h3>
-                  <p className="type-small mt-2 text-muted">{phrase}</p>
-                </MotionItem>
-              ))}
-            </StaggerGroup>
+            <div className="relative mt-14 lg:mt-16">
+              <div
+                aria-hidden="true"
+                className="absolute inset-x-0 top-7 hidden h-px bg-border lg:block"
+              />
+              <StaggerGroup className="relative grid gap-x-8 gap-y-12 sm:grid-cols-2 lg:grid-cols-4">
+                {process.map(([title, phrase], index) => (
+                  <MotionItem key={title} variants={revealVariants} className="group">
+                    <div className="flex size-14 items-center justify-center rounded-pill border border-accent/40 bg-surface text-accent transition-colors duration-[var(--atlas-duration-standard)] group-hover:border-accent group-hover:bg-accent group-hover:text-accent-foreground">
+                      <ProcessIcon step={index} />
+                    </div>
+                    <div className="mt-6 flex items-baseline gap-3">
+                      <span className="font-display text-sm text-accent">
+                        {String(index + 1).padStart(2, "0")}
+                      </span>
+                      <h3 className="type-h4">{title}</h3>
+                    </div>
+                    <p className="type-small mt-2 text-muted">{phrase}</p>
+                  </MotionItem>
+                ))}
+              </StaggerGroup>
+            </div>
           </div>
         </section>
 
@@ -476,6 +464,50 @@ function ArrowIcon({ className }: { className?: string }) {
         strokeLinejoin="round"
         strokeWidth="1.75"
       />
+    </svg>
+  );
+}
+
+function ProcessIcon({ step }: { step: number }) {
+  const common = {
+    "aria-hidden": true,
+    className: "size-6",
+    viewBox: "0 0 24 24",
+    fill: "none",
+    stroke: "currentColor",
+    strokeWidth: 1.6,
+    strokeLinecap: "round" as const,
+    strokeLinejoin: "round" as const,
+  };
+  // 0 Discover · 1 Design · 2 Produce · 3 Deliver
+  if (step === 0) {
+    return (
+      <svg {...common}>
+        <circle cx="11" cy="11" r="6" />
+        <path d="m20 20-3.5-3.5" />
+      </svg>
+    );
+  }
+  if (step === 1) {
+    return (
+      <svg {...common}>
+        <path d="M12 19 5 12 15 2l3 3-10 10-3 4Z" />
+        <path d="m14 5 3 3" />
+      </svg>
+    );
+  }
+  if (step === 2) {
+    return (
+      <svg {...common}>
+        <path d="M7 8V4h10v4M7 17H5a2 2 0 0 1-2-2v-4h18v4a2 2 0 0 1-2 2h-2M7 14h10v6H7v-6Z" />
+      </svg>
+    );
+  }
+  return (
+    <svg {...common}>
+      <path d="M3 8l9-5 9 5-9 5-9-5Z" />
+      <path d="M3 8v8l9 5 9-5V8" />
+      <path d="M12 13v8" />
     </svg>
   );
 }
