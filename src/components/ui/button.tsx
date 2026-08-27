@@ -4,23 +4,23 @@ import type { ButtonHTMLAttributes, ReactNode } from "react";
 import { cn } from "@/lib/cn";
 
 export const buttonVariants = cva(
-  "type-button inline-flex min-h-11 items-center justify-center gap-2 rounded-md border border-transparent transition-[color,background-color,border-color,box-shadow,transform] duration-[var(--atlas-duration-quick)] ease-[var(--atlas-ease-premium)] focus-visible:outline-none focus-visible:shadow-focus disabled:pointer-events-none disabled:cursor-not-allowed disabled:opacity-50 motion-safe:hover:-translate-y-px motion-safe:active:scale-[0.985] motion-reduce:transform-none",
+  "type-button group inline-flex min-h-11 items-center justify-center gap-3 rounded-sm border transition-[color,background-color,border-color,transform] duration-[var(--atlas-duration-standard)] ease-[var(--atlas-ease-premium)] focus-visible:outline-none focus-visible:shadow-focus disabled:pointer-events-none disabled:cursor-not-allowed disabled:opacity-50 motion-safe:hover:-translate-y-px motion-safe:active:translate-y-0 motion-reduce:transform-none",
   {
     variants: {
       variant: {
         primary:
-          "bg-primary text-primary-foreground shadow-low hover:bg-primary/92 hover:shadow-medium active:translate-y-0",
+          "border-primary bg-primary text-primary-foreground hover:border-accent hover:bg-accent",
         secondary:
-          "bg-secondary text-secondary-foreground shadow-low hover:bg-secondary/92 hover:shadow-medium active:translate-y-0",
+          "border-secondary bg-secondary text-secondary-foreground hover:border-foreground hover:bg-foreground",
         outline:
-          "border-border bg-surface/40 text-foreground shadow-low hover:border-foreground/50 hover:bg-surface hover:shadow-medium",
-        ghost: "bg-transparent text-foreground hover:bg-surface-subtle",
-        text: "min-h-0 rounded-sm bg-transparent p-0 text-primary underline-offset-4 hover:translate-y-0 hover:underline",
+          "border-foreground/35 bg-transparent text-foreground hover:border-primary hover:text-primary",
+        ghost: "border-transparent bg-transparent text-foreground hover:text-primary",
+        text: "min-h-0 rounded-none border-0 bg-transparent p-0 text-primary hover:translate-y-0 hover:text-accent",
       },
       size: {
-        sm: "h-10 min-h-10 px-4 text-sm",
-        md: "h-12 px-6",
-        lg: "h-14 px-8 text-base",
+        sm: "h-10 min-h-10 px-5",
+        md: "h-12 px-7",
+        lg: "h-14 px-9",
       },
       fullWidth: {
         true: "w-full",

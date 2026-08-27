@@ -4,17 +4,17 @@ import type { HTMLAttributes } from "react";
 import { cn } from "@/lib/cn";
 
 const cardVariants = cva(
-  "overflow-hidden border transition duration-[var(--atlas-duration-standard)]",
+  "overflow-hidden border transition duration-[var(--atlas-duration-standard)] ease-[var(--atlas-ease-premium)]",
   {
     variants: {
       variant: {
-        standard: "border-border bg-surface text-foreground shadow-low",
+        standard: "border-border bg-surface text-foreground",
         interactive:
-          "border-border bg-surface text-foreground shadow-low hover:-translate-y-1 hover:border-primary/40 hover:shadow-medium motion-reduce:transform-none",
-        dark: "border-inverse bg-inverse text-inverse-foreground shadow-medium",
-        feature: "border-primary/20 bg-surface text-foreground shadow-medium",
-        service: "border-border bg-surface-subtle text-foreground",
-        portfolio: "border-transparent bg-inverse text-inverse-foreground shadow-high",
+          "border-border bg-surface text-foreground hover:border-primary/60 motion-safe:hover:-translate-y-1 motion-reduce:transform-none",
+        dark: "border-border bg-background text-foreground",
+        feature: "border-primary/35 bg-surface text-foreground",
+        service: "border-border bg-transparent text-foreground",
+        portfolio: "border-border/60 bg-background text-foreground",
       },
       radius: {
         sm: "rounded-sm",
@@ -31,7 +31,7 @@ const cardVariants = cva(
     },
     defaultVariants: {
       variant: "standard",
-      radius: "lg",
+      radius: "sm",
       padding: "md",
     },
   },
