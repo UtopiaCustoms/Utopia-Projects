@@ -229,6 +229,16 @@
   }
 }
 
+@keyframes hero-drift {
+  from {
+    transform: scale(1.02) translate3d(-0.4%, 0, 0);
+  }
+
+  to {
+    transform: scale(1.07) translate3d(0.6%, -0.4%, 0);
+  }
+}
+
 @media (prefers-reduced-motion: reduce) {
   html {
     scroll-behavior: auto;

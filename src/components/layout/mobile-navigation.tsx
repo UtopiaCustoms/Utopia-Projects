@@ -15,10 +15,32 @@ export function MobileNavigation() {
   useEffect(() => {
     if (!isOpen) return;
 
+    const previousOverflow = document.body.style.overflow;
+    document.body.style.overflow = "hidden";
+
     const handleKeyDown = (event: KeyboardEvent) => {
       if (event.key === "Escape") {
         setIsOpen(false);
         requestAnimationFrame(() => buttonRef.current?.focus());
+        return;
+      }
+
+      if (event.key !== "Tab" || !menuRef.current) return;
+
+      const focusable = Array.from(
+        menuRef.current.querySelectorAll<HTMLElement>(
+          'a[href], button:not([disabled]), [tabindex]:not([tabindex="-1"])',
+        ),
+      );
+      const first = focusable[0];
+      const last = focusable.at(-1);
+
+      if (event.shiftKey && document.activeElement === first) {
+        event.preventDefault();
+        last?.focus();
+      } else if (!event.shiftKey && document.activeElement === last) {
+        event.preventDefault();
+        first?.focus();
       }
     };
 
@@ -32,6 +54,7 @@ export function MobileNavigation() {
     document.addEventListener("pointerdown", handlePointerDown);
 
     return () => {
+      document.body.style.overflow = previousOverflow;
       document.removeEventListener("keydown", handleKeyDown);
       document.removeEventListener("pointerdown", handlePointerDown);
     };
@@ -45,10 +68,10 @@ export function MobileNavigation() {
         aria-expanded={isOpen}
         aria-controls="mobile-navigation"
         onClick={() => setIsOpen((current) => !current)}
-        className="flex min-h-11 items-center gap-2 rounded-md border border-border bg-surface px-4 py-2 font-semibold shadow-low"
+        className="type-caption flex min-h-11 items-center gap-3 border border-foreground/25 bg-transparent px-4 py-2 text-foreground transition hover:border-primary hover:text-primary"
       >
         <span>Menu</span>
-        <span aria-hidden="true" className="text-lg leading-none">
+        <span aria-hidden="true" className="text-base font-light leading-none">
           {isOpen ? "×" : "+"}
         </span>
       </button>
@@ -57,25 +80,35 @@ export function MobileNavigation() {
         <nav
           id="mobile-navigation"
           aria-label="Mobile navigation"
-          className="absolute right-0 top-[calc(100%+0.75rem)] w-64 rounded-lg border border-border bg-surface p-3 shadow-high"
+          className="fixed inset-x-0 top-20 h-[calc(100svh-5rem)] border-t border-border bg-background px-6 py-10 shadow-high"
         >
-          {primaryNavigation.map((item) => (
-            <Link
-              key={item.href}
-              href={item.href}
-              onClick={() => setIsOpen(false)}
-              className="type-body block rounded-md px-4 py-3 font-semibold text-foreground hover:bg-surface-subtle"
-            >
-              {item.label}
-            </Link>
-          ))}
-          <Link
-            href={`${siteConfig.whatsappHref}?text=Hi%20Utopia%20Customs%2C%20I%27d%20like%20a%20quote.`}
-            onClick={() => setIsOpen(false)}
-            className={cn(buttonVariants({ variant: "primary", size: "md" }), "mt-2 w-full")}
-          >
-            WhatsApp Us
-          </Link>
+          <div className="flex h-full flex-col">
+            {primaryNavigation.map((item, index) => (
+              <Link
+                key={item.href}
+                href={item.href}
+                onClick={() => setIsOpen(false)}
+                className="group flex items-center justify-between border-b border-border py-5 text-foreground"
+              >
+                <span className="font-display text-4xl font-medium transition group-hover:text-primary">
+                  {item.label}
+                </span>
+                <span className="type-caption text-primary">0{index + 1}</span>
+              </Link>
+            ))}
+            <div className="mt-auto pt-10">
+              <Link
+                href={`${siteConfig.whatsappHref}?text=Hi%20Utopia%20Customs%2C%20I%27d%20like%20to%20discuss%20a%20project.`}
+                onClick={() => setIsOpen(false)}
+                className={cn(buttonVariants({ variant: "primary", size: "lg" }), "w-full")}
+              >
+                Start on WhatsApp
+              </Link>
+              <p className="type-caption mt-6 text-center text-foreground/38">
+                Johannesburg · South Africa
+              </p>
+            </div>
+          </div>
         </nav>
       ) : null}
     </div>
