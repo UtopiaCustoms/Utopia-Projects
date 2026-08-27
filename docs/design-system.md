@@ -1,14 +1,15 @@
 # Atlas Design System
 
-Atlas is the single source of truth for the Utopia Customs interface. It translates the brand qualities—professional, modern, creative, reliable, premium, approachable and confident—into reusable engineering constraints.
+Atlas is the single source of truth for the Utopia Customs interface. It translates the brand qualities—elegant, editorial, precise, assured and premium—into reusable engineering constraints.
 
 ## Principles
 
-1. **Semantic before visual.** Components request `primary`, `surface`, or `danger`; they never request a pigment such as orange or teal.
+1. **Semantic before visual.** Components request `primary`, `surface`, or `danger`; they do not embed pigment names.
 2. **Purpose before decoration.** A variation must communicate hierarchy, interaction, status, or content type.
 3. **Mobile first.** Base styles serve small screens. Enhancements use only Tailwind's default `sm`, `md`, `lg`, `xl`, and `2xl` breakpoints.
 4. **Accessible by default.** Text contrast targets WCAG AA, focus is visible, controls have 44px minimum targets, and motion respects user preferences.
-5. **Restrained expression.** Strong typography, whitespace and selective accents create premium character without visual noise.
+5. **Editorial restraint.** Obsidian space, ivory typography, champagne detail and intentional motion create luxury without visual noise.
+6. **Open composition first.** Marketing pages prefer architectural grids, rules and image-led modules over repeated cards, pills and shadows.
 
 ## Source of truth
 
@@ -22,47 +23,47 @@ Raw colour values are allowed only in the token declaration block in `globals.cs
 
 ## Colour tokens
 
-| Token                  | Responsibility              | Typical use                                |
-| ---------------------- | --------------------------- | ------------------------------------------ |
-| `background`           | Warm site canvas            | Page backgrounds                           |
-| `surface`              | Elevated neutral canvas     | Cards, forms, menus                        |
-| `surface-subtle`       | Quiet content grouping      | Service cards, disabled controls           |
-| `foreground`           | Primary ink                 | Headings and body text                     |
-| `primary`              | Highest-priority action     | Main CTA, active focus, selective emphasis |
-| `primary-foreground`   | Content on primary          | Primary-button label/icon                  |
-| `secondary`            | Trust and supporting action | Secondary CTA and brand support            |
-| `secondary-foreground` | Content on secondary        | Secondary-button label/icon                |
-| `accent`               | Warm highlight              | Eyebrows, selection, small emphasis        |
-| `accent-foreground`    | Content on accent           | Text displayed on accent surfaces          |
-| `muted`                | De-emphasised information   | Helper copy and metadata                   |
-| `muted-foreground`     | Content on muted            | Inverse muted surfaces                     |
-| `border`               | Structural separation       | Dividers, controls, card boundaries        |
-| `success`              | Confirmed positive state    | Form success and completion                |
-| `warning`              | Caution state               | Notices requiring attention                |
-| `danger`               | Error/destructive state     | Validation and destructive warnings        |
-| `inverse`              | Premium dark surface        | Dark cards, footer, focused campaigns      |
-| `inverse-foreground`   | Content on inverse          | Dark-surface copy                          |
-| `focus`                | Keyboard focus indicator    | Focus ring and control border              |
+| Token                  | Responsibility            | Typical use                                |
+| ---------------------- | ------------------------- | ------------------------------------------ |
+| `background`           | Obsidian site canvas      | Page backgrounds and immersive sections    |
+| `surface`              | Charcoal canvas           | Menus and functional grouping              |
+| `surface-subtle`       | Tonal dark separation     | Quiet grouped content                      |
+| `foreground`           | Soft ivory                | Headings and body text                     |
+| `primary`              | Champagne emphasis        | Main CTA, active focus, selective detail   |
+| `primary-foreground`   | Obsidian on champagne     | Primary-button label/icon                  |
+| `secondary`            | Ivory action surface      | Light editorial sections and secondary CTA |
+| `secondary-foreground` | Dark content on ivory     | Content displayed on ivory                 |
+| `accent`               | Antique-gold highlight    | Selection and rare emphasis                |
+| `accent-foreground`    | Content on accent         | Text displayed on accent surfaces          |
+| `muted`                | De-emphasised information | Helper copy and metadata                   |
+| `muted-foreground`     | Content on muted          | Inverse muted surfaces                     |
+| `border`               | Structural separation     | Dividers, controls, card boundaries        |
+| `success`              | Confirmed positive state  | Form success and completion                |
+| `warning`              | Caution state             | Notices requiring attention                |
+| `danger`               | Error/destructive state   | Validation and destructive warnings        |
+| `inverse`              | Premium dark surface      | Dark cards, footer, focused campaigns      |
+| `inverse-foreground`   | Content on inverse        | Dark-surface copy                          |
+| `focus`                | Keyboard focus indicator  | Focus ring and control border              |
 
 Status colours are never used alone: state is also communicated through text, iconography, or native semantics.
 
 ## Typography
 
-Space Grotesk is used for display and heading styles because its geometric construction feels contemporary and confident. Inter is used for body and interface copy because it remains highly legible at small sizes. Both are loaded through `next/font`, self-hosted by the build, exposed through CSS variables, and rendered with `font-display: swap` behavior.
+Cormorant Garamond is used for display and heading styles because its high-contrast forms create an elegant editorial voice. Manrope is used for body and interface copy because it remains precise and highly legible at small sizes. Both are loaded through `next/font`, self-hosted by the build, exposed through CSS variables, and rendered with `font-display: swap` behavior.
 
-| Style         | Family        | Size           | Weight | Line height | Letter spacing | Use                              |
-| ------------- | ------------- | -------------- | ------ | ----------- | -------------- | -------------------------------- |
-| Display XL    | Space Grotesk | Fluid 56–120px | 650    | 0.92        | -0.055em       | Rare campaign-level statement    |
-| Display Large | Space Grotesk | Fluid 48–96px  | 650    | 0.95        | -0.05em        | Page hero statement              |
-| H1            | Space Grotesk | Fluid 40–72px  | 650    | 1.0         | -0.045em       | Page title                       |
-| H2            | Space Grotesk | Fluid 32–56px  | 650    | 1.04        | -0.04em        | Major section title              |
-| H3            | Space Grotesk | Fluid 24–36px  | 600    | 1.12        | -0.025em       | Subsection title                 |
-| H4            | Space Grotesk | Fluid 20–24px  | 600    | 1.2         | -0.015em       | Card/group title                 |
-| Body Large    | Inter         | 18px           | 400    | 1.7         | -0.01em        | Lead copy                        |
-| Body          | Inter         | 16px           | 400    | 1.65        | -0.005em       | Standard prose                   |
-| Small         | Inter         | 14px           | 400    | 1.5         | 0              | Helper and supporting copy       |
-| Caption       | Inter         | 12px           | 600    | 1.4         | 0.08em         | Eyebrows and metadata; uppercase |
-| Button        | Inter         | 15px           | 650    | 1.0         | -0.005em       | Action labels                    |
+| Style         | Family             | Size           | Weight | Line height | Letter spacing | Use                              |
+| ------------- | ------------------ | -------------- | ------ | ----------- | -------------- | -------------------------------- |
+| Display XL    | Cormorant Garamond | Fluid 68–160px | 500    | 0.78        | -0.055em       | Cinematic campaign statement     |
+| Display Large | Cormorant Garamond | Fluid 61–128px | 500    | 0.84        | -0.05em        | Page hero statement              |
+| H1            | Cormorant Garamond | Fluid 52–96px  | 500    | 0.9         | -0.045em       | Page title                       |
+| H2            | Cormorant Garamond | Fluid 44–76px  | 500    | 0.94        | -0.04em        | Major section title              |
+| H3            | Cormorant Garamond | Fluid 32–52px  | 500    | 1.0         | -0.03em        | Subsection title                 |
+| H4            | Cormorant Garamond | Fluid 24–32px  | 500    | 1.08        | -0.02em        | Content group title              |
+| Body Large    | Manrope            | Fluid 16–19px  | 400    | 1.75        | -0.012em       | Lead copy                        |
+| Body          | Manrope            | 15.6px         | 400    | 1.75        | -0.008em       | Standard prose                   |
+| Small         | Manrope            | 13.1px         | 500    | 1.55        | 0.015em        | Helper and supporting copy       |
+| Caption       | Manrope            | 10.9px         | 600    | 1.4         | 0.2em          | Eyebrows and metadata; uppercase |
+| Button        | Manrope            | 11.5px         | 650    | 1.0         | 0.14em         | Action labels; uppercase         |
 
 Typography classes use the `type-*` prefix. Heading classes style appearance only; semantic heading elements still follow document hierarchy.
 
@@ -102,26 +103,26 @@ Base styles are the mobile implementation. Avoid breakpoint-specific exceptions 
 
 ## Border radius
 
-| Token  | Value         | Use                                           |
-| ------ | ------------- | --------------------------------------------- |
-| `sm`   | 6px           | Compact controls and tags                     |
-| `md`   | 10px          | Buttons and form controls                     |
-| `lg`   | 16px          | Standard cards                                |
-| `xl`   | 24px          | Feature panels and large media                |
-| `pill` | Fully rounded | Badges and intentionally pill-shaped controls |
+| Token  | Value         | Use                                               |
+| ------ | ------------- | ------------------------------------------------- |
+| `sm`   | 2px           | Buttons and precise controls                      |
+| `md`   | 4px           | Menus and functional surfaces                     |
+| `lg`   | 8px           | Rare grouped content                              |
+| `xl`   | 12px          | Exceptional large media                           |
+| `pill` | Fully rounded | Circular geometry only; not general-purpose cards |
 
-Radius communicates scale. It must not be chosen arbitrarily per component.
+Radius is deliberately minimal. Marketing compositions should prefer square media, hairline rules and open grids.
 
 ## Elevation
 
 | Token    | Responsibility          | Use                                     |
 | -------- | ----------------------- | --------------------------------------- |
-| `low`    | Barely separated        | Standard cards and controls             |
-| `medium` | Clearly elevated        | Interactive cards and menus             |
-| `high`   | Focused/premium         | Portfolio media and overlays            |
+| `low`    | Hairline separation     | Controls and subtle boundaries          |
+| `medium` | Floating utility layer  | Menus and temporary overlays            |
+| `high`   | Focused overlay         | Rare modal or cinematic media treatment |
 | `focus`  | Input modality feedback | Keyboard focus and active form controls |
 
-Elevation uses neutral charcoal transparency rather than coloured glows. Hover elevation may move up by at most 4px and must be removed with reduced-motion preferences.
+Elevation uses neutral black transparency rather than coloured glows. Marketing sections should prefer contrast and rules over shadows. Hover movement is limited to 4px and removed with reduced-motion preferences.
 
 ## Buttons
 
@@ -130,7 +131,7 @@ Implementation: `src/components/ui/button.tsx`
 Variants:
 
 - **Primary:** the single dominant CTA in a context.
-- **Secondary:** a strong supporting action using the trust colour.
+- **Secondary:** an ivory supporting action for strong dark/light contrast.
 - **Outline:** neutral action with visible boundary.
 - **Ghost:** low-emphasis action, typically inside navigation or tool areas.
 - **Text:** inline action without a container.
@@ -154,7 +155,7 @@ Implementation: `src/components/ui/card.tsx`
 - **Service:** quieter categorisation surface.
 - **Portfolio:** high-contrast media/content treatment.
 
-`CardHeader`, `CardContent`, and `CardFooter` establish predictable content rhythm while remaining composition-friendly.
+`CardHeader`, `CardContent`, and `CardFooter` establish predictable content rhythm for functional interfaces. Marketing pages should not default to repeated card grids when an open editorial composition can communicate the same hierarchy.
 
 ## Forms
 
@@ -182,15 +183,16 @@ Implementation:
 - Tokens and variants: `src/design-system/motion.ts`
 - React primitives: `src/components/motion/reveal.tsx`
 
-| Preset     | Duration | Use                                   |
-| ---------- | -------- | ------------------------------------- |
-| Quick      | 180ms    | Button/control feedback               |
-| Standard   | 320ms    | Card and small UI transitions         |
-| Deliberate | 520ms    | Section reveal and larger composition |
+| Preset     | Duration | Use                                      |
+| ---------- | -------- | ---------------------------------------- |
+| Quick      | 180ms    | Button/control feedback                  |
+| Standard   | 420ms    | Small interface and hover transitions    |
+| Deliberate | 900ms    | Section reveal and larger composition    |
+| Cinematic  | 1250ms   | Masked typography and hero media reveals |
 
-All presets use the same premium deceleration curve. Entrances combine opacity with no more than 16px movement. Motion should clarify appearance, hierarchy or state—not decorate empty space.
+All presets use premium deceleration curves. Standard section entrances may combine opacity with up to 28px movement; campaign typography uses clipped mask reveals. `ParallaxMedia` allows a restrained 8% scroll range, and the hero uses a slow ambient image drift. Motion must reinforce hierarchy and atmosphere—not decorate empty space.
 
-`Reveal` and `StaggerGroup` use `useReducedMotion`. Global CSS also reduces CSS animation and transition durations under `prefers-reduced-motion: reduce`. Content remains visible and complete when JavaScript is unavailable.
+`Reveal`, `StaggerGroup`, `MaskReveal`, and `ParallaxMedia` use `useReducedMotion`. Global CSS also reduces CSS animation and transition durations under `prefers-reduced-motion: reduce`. Content remains visible and complete when JavaScript is unavailable.
 
 ## Component contribution checklist
 

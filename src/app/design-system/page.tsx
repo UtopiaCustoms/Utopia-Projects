@@ -30,10 +30,10 @@ export default function DesignSystemPage() {
     <main className="min-h-screen bg-background text-foreground">
       <header className="border-b border-border bg-inverse text-inverse-foreground">
         <div className="mx-auto max-w-7xl px-6 py-16 md:px-10 md:py-24">
-          <p className="type-caption mb-5 text-accent">Utopia Customs · Sprint 1</p>
+          <p className="type-caption mb-5 text-primary">Utopia Customs · Luxury edition</p>
           <h1 className="type-display-large max-w-5xl">Atlas Design System</h1>
           <p className="type-body-large mt-6 max-w-2xl text-inverse-foreground/70">
-            The semantic foundation for a premium, reliable and approachable branding experience.
+            An editorial system built from obsidian, ivory, champagne and disciplined restraint.
           </p>
         </div>
       </header>
@@ -63,7 +63,7 @@ export default function DesignSystemPage() {
         <ShowcaseSection
           eyebrow="02 · Typography"
           title="A clear editorial hierarchy"
-          description="Space Grotesk carries confident display moments; Inter keeps long-form and interface copy highly legible."
+          description="Cormorant Garamond creates editorial distinction; Manrope keeps long-form and interface copy precise and legible."
         >
           <div className="overflow-hidden rounded-xl border border-border bg-surface shadow-low">
             <TypeRow label="Display XL" className="type-display-xl" text="Build better brands." />
@@ -114,8 +114,8 @@ export default function DesignSystemPage() {
 
         <ShowcaseSection
           eyebrow="04 · Shape & elevation"
-          title="Soft precision"
-          description="A restrained radius and shadow system communicates quality without making the interface feel playful."
+          title="Architectural restraint"
+          description="Hairline borders, minimal radii and rare elevation create hierarchy without decorative card styling."
         >
           <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-5">
             <ShapeSample label="Small" className="rounded-sm shadow-low" />
@@ -153,8 +153,8 @@ export default function DesignSystemPage() {
 
         <ShowcaseSection
           eyebrow="06 · Cards"
-          title="Flexible content surfaces"
-          description="Card variants communicate function through hierarchy and interaction—not arbitrary decoration."
+          title="Utility surfaces, used selectively"
+          description="Card variants remain available for functional interfaces; editorial marketing pages prefer open composition and rules."
         >
           <div className="grid gap-6 md:grid-cols-2 lg:grid-cols-3">
             <DemoCard variant="standard" title="Standard" />
