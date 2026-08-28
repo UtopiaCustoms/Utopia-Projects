@@ -2,32 +2,32 @@
 
 :root {
   /* ------------------------------------------------------------------ */
-  /* Obsidian · Ivory · Champagne — luxury editorial system              */
+  /* Obsidian · Neutral · Champagne — luxury editorial system            */
   /* Components consume semantic roles only; never raw colour values.    */
   /* ------------------------------------------------------------------ */
 
-  /* Canvas + surfaces */
-  --atlas-background: #f4f2ec; /* Ivory — warm off-white, low chroma */
-  --atlas-surface: #fbfaf7;
-  --atlas-surface-subtle: #ece8df;
-  --atlas-foreground: #1b1915; /* Obsidian ink */
+  /* Canvas + surfaces — clean neutral, no warm/cream cast */
+  --atlas-background: #f4f4f5;
+  --atlas-surface: #ffffff;
+  --atlas-surface-subtle: #eaeaec;
+  --atlas-foreground: #18181b; /* neutral near-black ink */
 
-  /* Primary action = Obsidian (champagne stays an accent, never a fill) */
-  --atlas-primary: #1b1915;
-  --atlas-primary-foreground: #f4f2ec;
+  /* Primary action = neutral near-black (accent stays selective, never a fill) */
+  --atlas-primary: #18181b;
+  --atlas-primary-foreground: #fafafa;
 
-  /* Secondary = deep espresso for premium dark blocks + secondary buttons */
-  --atlas-secondary: #2a251f;
-  --atlas-secondary-foreground: #f4f2ec;
+  /* Secondary = neutral graphite for dark blocks + secondary buttons */
+  --atlas-secondary: #26262a;
+  --atlas-secondary-foreground: #fafafa;
 
-  /* Accent = Champagne — selective emphasis only */
+  /* Accent = champagne gold — selective emphasis only */
   --atlas-accent: #b8935a;
-  --atlas-accent-foreground: #1b1915;
+  --atlas-accent-foreground: #18181b;
 
   /* Supporting roles */
-  --atlas-muted: #5f584d;
+  --atlas-muted: #56565c;
   --atlas-muted-foreground: #ffffff;
-  --atlas-border: #e0dbd0; /* hairline */
+  --atlas-border: #e2e2e5; /* hairline */
   --atlas-success: #3f6b52;
   --atlas-success-foreground: #ffffff;
   --atlas-warning: #8a6626;
@@ -35,11 +35,11 @@
   --atlas-danger: #9b3a2f;
   --atlas-danger-foreground: #ffffff;
 
-  /* Inverse = Obsidian dark sections */
-  --atlas-inverse: #141210;
-  --atlas-inverse-foreground: #f4f2ec;
+  /* Inverse = near-black neutral sections */
+  --atlas-inverse: #121214;
+  --atlas-inverse-foreground: #fafafa;
 
-  /* Focus — deep champagne, visible on both ivory and obsidian */
+  /* Focus — champagne, visible on light and dark */
   --atlas-focus: #a07d3c;
 
   /* A 4px base unit; supported scale: 0, 1, 2, 3, 4, 5, 6, 8, 10, 12, 16, 20, 24 */
@@ -52,10 +52,10 @@
   --atlas-radius-xl: 0.75rem;
   --atlas-radius-pill: 9999px;
 
-  /* Elevation tokens — soft, warm, understated (warm-black 20 18 16) */
-  --atlas-shadow-low: 0 1px 2px rgb(20 18 16 / 0.05), 0 2px 8px rgb(20 18 16 / 0.04);
-  --atlas-shadow-medium: 0 6px 20px rgb(20 18 16 / 0.07), 0 2px 6px rgb(20 18 16 / 0.05);
-  --atlas-shadow-high: 0 24px 60px rgb(20 18 16 / 0.12), 0 8px 20px rgb(20 18 16 / 0.06);
+  /* Elevation tokens — soft, understated (neutral 18 18 20) */
+  --atlas-shadow-low: 0 1px 2px rgb(18 18 20 / 0.05), 0 2px 8px rgb(18 18 20 / 0.04);
+  --atlas-shadow-medium: 0 6px 20px rgb(18 18 20 / 0.07), 0 2px 6px rgb(18 18 20 / 0.05);
+  --atlas-shadow-high: 0 24px 60px rgb(18 18 20 / 0.12), 0 8px 20px rgb(18 18 20 / 0.06);
   --atlas-shadow-focus: 0 0 0 3px rgb(184 147 90 / 0.32);
 
   /* Motion tokens */

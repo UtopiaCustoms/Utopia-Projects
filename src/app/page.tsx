@@ -33,9 +33,9 @@ const proofPoints = [
 
 const projects = [
   {
-    title: "Cosmic Comics counter wrap",
-    category: "Retail Signage",
-    image: "/work/cosmic-comics.webp",
+    title: "Warwick AutoParts logo",
+    category: "Logo & Identity",
+    image: "/work/kings-queens.webp",
   },
   {
     title: "RobEmms vehicle vinyl",
@@ -53,7 +53,7 @@ const projects = [
     image: "/work/door-vinyl.webp",
   },
   {
-    title: "Custom printed mugs",
+    title: "Superman character mug",
     category: "Merch & Print",
     image: "/work/mug-superman.webp",
   },
@@ -66,6 +66,16 @@ const projects = [
     title: "In-store branded fit-out",
     category: "Retail Branding",
     image: "/work/cn-store.webp",
+  },
+  {
+    title: "Cuddlyza brand logo",
+    category: "Logo & Identity",
+    image: "/work/vintage.webp",
+  },
+  {
+    title: "Glow-print statement tee",
+    category: "Custom Apparel",
+    image: "/work/glow.webp",
   },
   {
     title: "Merch & collectibles",
