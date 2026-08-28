@@ -128,7 +128,7 @@ export function HeroMaskLine({ children, className }: { children: ReactNode; cla
   }
 
   return (
-    <span className={cn("block overflow-hidden", className)}>
+    <span className={cn("block overflow-hidden pb-[0.18em] pr-[0.08em]", className)}>
       <motion.span
         className="block"
         style={{ willChange: "transform" }}

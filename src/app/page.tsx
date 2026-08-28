@@ -33,28 +33,44 @@ const proofPoints = [
 
 const projects = [
   {
-    title: "Complete Brand Environment",
-    category: "Identity · Print · Signage",
-    image: "/home/brand-environment.webp",
-    alt: "Branded retail environment produced by Utopia Customs",
+    title: "Cosmic Comics counter wrap",
+    category: "Retail Signage",
+    image: "/work/cosmic-comics.webp",
   },
   {
-    title: "Mobile Brand Presence",
+    title: "RobEmms vehicle vinyl",
     category: "Vehicle Branding",
-    image: "/home/vehicle-branding.webp",
-    alt: "Professionally branded business vehicle",
+    image: "/work/vehicle-vinyl.webp",
   },
   {
-    title: "Custom Team Apparel",
-    category: "Apparel Production",
-    image: "/home/custom-apparel.webp",
-    alt: "Custom branded apparel produced for a business",
+    title: "Branded apparel drop",
+    category: "Custom Apparel",
+    image: "/work/custom-drop.webp",
   },
   {
-    title: "On-site Print & Install",
-    category: "Signage · Installation",
-    image: "/home/print-installation.webp",
-    alt: "Printed signage installation by Utopia Customs",
+    title: "Cartoon Network door vinyls",
+    category: "Signage & Vinyl",
+    image: "/work/door-vinyl.webp",
+  },
+  {
+    title: "Custom printed mugs",
+    category: "Merch & Print",
+    image: "/work/mug-superman.webp",
+  },
+  {
+    title: "Custom printed socks",
+    category: "Apparel",
+    image: "/work/custom-socks.webp",
+  },
+  {
+    title: "In-store branded fit-out",
+    category: "Retail Branding",
+    image: "/work/cn-store.webp",
+  },
+  {
+    title: "Merch & collectibles",
+    category: "Merch",
+    image: "/work/collectibles.webp",
   },
 ] as const;
 
@@ -113,7 +129,7 @@ export default function Home() {
             className="pointer-events-none absolute inset-0 bg-gradient-to-r from-inverse/90 via-inverse/30 to-transparent"
           />
 
-          <HeroSequence className="mx-auto w-full max-w-7xl px-6 pb-20 pt-32 md:px-10 md:pb-28 lg:pb-32">
+          <HeroSequence className="relative z-10 mx-auto w-full max-w-7xl px-6 pb-20 pt-32 md:px-10 md:pb-28 lg:pb-32">
             <HeroItem>
               <p className="type-caption inline-flex items-center gap-3 text-accent">
                 <span className="h-px w-8 bg-accent" aria-hidden="true" />
@@ -121,7 +137,7 @@ export default function Home() {
               </p>
             </HeroItem>
 
-            <h1 className="type-display-large mt-8 max-w-[16ch]">
+            <h1 className="type-display-large mt-8">
               <HeroMaskLine>Custom looks.</HeroMaskLine>
               <HeroMaskLine className="italic text-accent">Lasting impressions.</HeroMaskLine>
             </h1>
@@ -232,22 +248,25 @@ export default function Home() {
               {[...projects, ...projects].map((project, index) => (
                 <li
                   key={`${project.title}-${index}`}
-                  className="group/card relative aspect-[4/3] w-[78vw] shrink-0 overflow-hidden rounded-lg bg-secondary sm:w-[46vw] lg:w-[33vw]"
+                  className="group/card relative aspect-[3/4] w-[68vw] shrink-0 overflow-hidden rounded-lg bg-secondary sm:w-[40vw] lg:w-[26vw]"
                 >
                   <Image
                     src={project.image}
-                    alt={index < projects.length ? project.alt : ""}
+                    alt={index < projects.length ? project.title : ""}
                     fill
-                    sizes="(max-width: 639px) 78vw, (max-width: 1023px) 46vw, 33vw"
+                    sizes="(max-width: 639px) 68vw, (max-width: 1023px) 40vw, 26vw"
                     className="object-cover transition duration-[var(--atlas-duration-cinematic)] ease-[var(--atlas-ease-premium)] motion-safe:group-hover/card:scale-[1.05] motion-reduce:transform-none"
                   />
                   <div
                     aria-hidden="true"
-                    className="absolute inset-0 bg-gradient-to-t from-inverse/70 via-transparent to-transparent"
+                    className="absolute inset-0 bg-gradient-to-t from-inverse/85 via-inverse/10 to-transparent"
                   />
-                  <div className="absolute inset-x-0 bottom-0 flex items-center gap-3 p-6 md:p-8">
-                    <span className="h-px w-6 bg-accent" aria-hidden="true" />
-                    <p className="type-caption text-inverse-foreground/90">{project.category}</p>
+                  <div className="absolute inset-x-0 bottom-0 p-6 md:p-7">
+                    <div className="flex items-center gap-3">
+                      <span className="h-px w-6 bg-accent" aria-hidden="true" />
+                      <p className="type-caption text-accent">{project.category}</p>
+                    </div>
+                    <p className="type-h4 mt-2 text-inverse-foreground">{project.title}</p>
                   </div>
                 </li>
               ))}

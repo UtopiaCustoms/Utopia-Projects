@@ -11,7 +11,7 @@ import type { CSSProperties } from "react";
  */
 export function HeroArtwork() {
   return (
-    <div aria-hidden="true" className="absolute inset-0 overflow-hidden">
+    <div aria-hidden="true" className="pointer-events-none absolute inset-0 overflow-hidden">
       {/* Warm champagne glow anchoring the composition to the right. */}
       <div className="absolute right-[-10%] top-1/2 size-[42rem] -translate-y-1/2 rounded-pill bg-accent/15 blur-[120px]" />
 
