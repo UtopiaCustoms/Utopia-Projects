@@ -4,7 +4,7 @@ export const siteConfig = {
   tagline: "Custom looks. Lasting impressions.",
   description:
     "A Johannesburg custom apparel and design studio creating print-ready branding, professional garments and visual assets for businesses, brands and individuals.",
-  url: "https://utopiacustoms.com",
+  url: "https://utopiacustoms.co.za",
   email: "africanutopiamarketing@gmail.com",
   phoneDisplay: "063 952 4983",
   phoneHref: "tel:+27639524983",
